@@ -19,9 +19,10 @@ for four classical centrally symmetric non-tiling convex bodies:
    - Uses exact Machin $\pi$ enclosures, alternating Taylor cosine enclosures, exact integer exterior membership tests, and exact separable integer interval DFT transforms across all five JSON certificates in `certificates/`.
    - Run: `python verify_m14_zero_float.py && pytest -v -W error test_m14_verify.py`.
 
-2. **Standalone Pure-`Init` Lean 4.36.0 Formalization (`TuranPoissonDual.lean`, `AuditAxioms.lean`):**
-   - Zero Mathlib imports, zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler` (22 theorems; 15 axiom-free).
-   - Run: `lean -o TuranPoissonDual.olean TuranPoissonDual.lean && LEAN_PATH=. lean AuditAxioms.lean`.
+2. **Standalone Pure-`Init` Lean 4.36.0 Formalization (`TuranPoissonDual.lean`, `CompactP8Cert.lean`, `AuditAxioms.lean`):**
+   - Zero Mathlib imports, zero `sorryAx`, zero `Lean.ofReduceBool`, zero `Lean.trustCompiler` (30 theorems; 20 axiom-free).
+   - `CompactP8Cert.lean` verifies inside the Lean 4.36.0 kernel all 96 exterior orbits, spatial grid symmetry, orbit sum `180510`, 12-term cosine Taylor enclosures for $\cos(2\pi k/28)$, strict positivity of all 120 separable interval DFT orbits on $\mathbb{Z}_{28}^2$, and Reinhardt dominance `26728/30085 < sqrt(2) - 1/2`.
+   - Run: `lean -o TuranPoissonDual.olean TuranPoissonDual.lean && lean -o CompactP8Cert.olean CompactP8Cert.lean && LEAN_PATH=. lean AuditAxioms.lean`.
 
 3. **Certificate Generator & Figures:**
    - `export_m14_certificates.py`: LP solver (HiGHS) + rational rounding + exact origin stabilization.

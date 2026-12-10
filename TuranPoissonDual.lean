@@ -138,6 +138,26 @@ theorem p8_m12_outer_hull_tightness :
     (2 * 239 + 288 : Int) ^ 2 < 8 * 288 ^ 2 := by
   decide
 
+/-- Outer-hull obstruction for `P_12` on `(1/5) Z^2`:
+    At `m = 5`, the minimal exterior lattice point `(a,b)` with `0 <= a <= b < 5` and
+    `a + b*sqrt(3) >= 10` is `(4, 4)` (since `3*4^2 = 48 > 36 = (10-4)^2`, whereas
+    `(3, 4)` satisfies `3*4^2 = 48 < 49 = (10-3)^2`). Thus `beta_5 = 4*(1+sqrt(3))/5`,
+    giving `vol(P_12(beta_5)/2) = 1 - (1 + sqrt(3))/25 > sqrt(3)/2`
+    (equivalent to `24 > (27/2)*sqrt(3) <=> 48^2 = 2304 > 2187 = 3 * 27^2`!). -/
+theorem p12_m5_outer_hull_obstruction :
+    3 * (4 : Int) ^ 2 > (10 - 4) ^ 2 ∧
+    3 * (4 : Int) ^ 2 < (10 - 3) ^ 2 ∧
+    (48 : Int) ^ 2 > 3 * 27 ^ 2 := by
+  decide
+
+/-- Exact integer verification of the `m = 15` outer-hull witness `(11, 11)` for `P_12`:
+    `11 + 11*sqrt(3) > 30` (via `3 * 11^2 = 363 > 361 = 19^2`), while `(10, 11)` lies
+    inside `P_12` (via `3 * 11^2 = 363 < 400 = 20^2`). -/
+theorem p12_m15_outer_hull_witness :
+    3 * (11 : Int) ^ 2 > (30 - 11) ^ 2 ∧
+    3 * (11 : Int) ^ 2 < (30 - 10) ^ 2 := by
+  decide
+
 /-! ## Section 4: Certified Rational Enclosures of Radicals (`sqrt(2)`, `sqrt(3)`) -/
 
 /-- Exact rational enclosure `141421356 / 10^8 < sqrt(2) < 141421357 / 10^8`. -/

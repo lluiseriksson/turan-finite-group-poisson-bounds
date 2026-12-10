@@ -1,4 +1,5 @@
 import TuranPoissonDual
+import CompactP8Cert
 
 #print axioms TuranPoissonDual.sumInt_prod_nonneg
 #print axioms TuranPoissonDual.poisson_dual_upper_bound
@@ -12,6 +13,8 @@ import TuranPoissonDual
 #print axioms TuranPoissonDual.pell_p12_m15
 #print axioms TuranPoissonDual.p8_m5_outer_hull_obstruction
 #print axioms TuranPoissonDual.p8_m12_outer_hull_tightness
+#print axioms TuranPoissonDual.p12_m5_outer_hull_obstruction
+#print axioms TuranPoissonDual.p12_m15_outer_hull_witness
 #print axioms TuranPoissonDual.sqrt2_bounds
 #print axioms TuranPoissonDual.sqrt3_bounds
 #print axioms TuranPoissonDual.p8_compact_beats_reinhardt
@@ -22,3 +25,9 @@ import TuranPoissonDual
 #print axioms TuranPoissonDual.p12_record_beats_packing
 #print axioms TuranPoissonDual.p12_record_closes_413_milli_gap
 #print axioms TuranPoissonDual.b4_record_beats_packing
+#print axioms CompactP8Cert.compact_p8_all_exterior
+#print axioms CompactP8Cert.compact_p8_grid_matches_weights
+#print axioms CompactP8Cert.compact_p8_chat0_exact
+#print axioms CompactP8Cert.compact_p8_cosine_table_certified
+#print axioms CompactP8Cert.compact_p8_dft_all_120_orbits_positive
+#print axioms CompactP8Cert.compact_p8_beats_reinhardt_full
