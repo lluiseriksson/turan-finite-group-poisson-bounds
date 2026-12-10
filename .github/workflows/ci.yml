@@ -1,0 +1,41 @@
+name: CI Verification (Zero-Float Exact-Q + Lean 4.36.0)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-zero-float:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST-audited zero-float verifier and pytest suite
+        run: |
+          python verify_m14_zero_float.py
+          pytest -v -W error test_m14_verify.py
+
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile pure-Init Lean 4.36.0 proofs and audit axioms
+        run: |
+          lean --version
+          lean -o TuranPoissonDual.olean TuranPoissonDual.lean
+          LEAN_PATH=. lean AuditAxioms.lean | tee axiom_audit.log
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" axiom_audit.log; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi

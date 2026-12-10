@@ -1,0 +1,24 @@
+import TuranPoissonDual
+
+#print axioms TuranPoissonDual.sumInt_prod_nonneg
+#print axioms TuranPoissonDual.poisson_dual_upper_bound
+#print axioms TuranPoissonDual.sumInt_complementary_zero
+#print axioms TuranPoissonDual.discrete_finite_group_weak_duality
+#print axioms TuranPoissonDual.origin_shift_stabilization
+#print axioms TuranPoissonDual.quartic_sum_identity
+#print axioms TuranPoissonDual.b4_critical_det_poly
+#print axioms TuranPoissonDual.pell_p8_m12
+#print axioms TuranPoissonDual.pell_p8_m7
+#print axioms TuranPoissonDual.pell_p12_m15
+#print axioms TuranPoissonDual.p8_m5_outer_hull_obstruction
+#print axioms TuranPoissonDual.p8_m12_outer_hull_tightness
+#print axioms TuranPoissonDual.sqrt2_bounds
+#print axioms TuranPoissonDual.sqrt3_bounds
+#print axioms TuranPoissonDual.p8_compact_beats_reinhardt
+#print axioms TuranPoissonDual.p8_record_beats_reinhardt
+#print axioms TuranPoissonDual.p8_record_closes_796_milli_gap
+#print axioms TuranPoissonDual.b13_record_beats_minkowski
+#print axioms TuranPoissonDual.b13_record_closes_647_milli_gap
+#print axioms TuranPoissonDual.p12_record_beats_packing
+#print axioms TuranPoissonDual.p12_record_closes_413_milli_gap
+#print axioms TuranPoissonDual.b4_record_beats_packing
